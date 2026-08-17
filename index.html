@@ -1,0 +1,903 @@
+<title>Seashell Hospital — Website Development Proposal</title>
+<meta name="description" content="Website Assessment & Development Proposal for Seashell Hospital — a modern, patient-focused digital platform." />
+
+<style>
+  :root {
+    color-scheme: light dark;
+
+    /* Seashell Hospital brand palette — navy + sky-blue */
+    --ground: #F5F6F7;
+    --surface: #FFFFFF;
+    --surface-2: #EAF3FF;   /* cream / cool tint */
+    --mint: #D9F1FF;        /* soft blue background */
+    --ink: #1F396B;         /* dark navy — text, headings */
+    --ink-soft: #6A76A0;    /* muted navy — secondary text */
+    --ink-faint: #98A2C0;
+    --line: #C7D6F5;        /* light periwinkle border */
+    --line-soft: #E4ECFB;
+    --teal: #0090D7;        /* bright sky-blue — primary accent */
+    --teal-deep: #0F5AA6;
+    --navy: #1F396B;
+
+    --hero-grad: linear-gradient(180deg, #EAF7FF 0%, #D9F1FF 55%, #C2E6FA 100%);
+    --blue-band: linear-gradient(180deg, #0A86D8 0%, #0F5AA6 45%, #0C2F5E 100%);
+    --navy-band: linear-gradient(170deg, #2A4680 0%, #1F396B 55%, #16294F 100%);
+
+    /* Font stacks mirror the Seashell app (licensed faces fall back to system). */
+    --font-display: "TS Safaa", "Century Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-body: "Century Gothic", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+    --maxw: 1080px;
+    --shadow: 0 1px 2px rgba(31,57,107,.04), 0 10px 30px -20px rgba(31,57,107,.25);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0A1730; --surface: #12224A; --surface-2: #0E1C3E; --mint: #13294D;
+      --ink: #EAF1FF; --ink-soft: #A9B6D8; --ink-faint: #6F7FAB;
+      --line: #263A6E; --line-soft: #1C2C58;
+      --teal: #35A8E6; --teal-deep: #4FB0EA; --navy: #12224A;
+      --hero-grad: linear-gradient(180deg, #12224A 0%, #0E1C3E 60%, #0A1730 100%);
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -22px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #F5F6F7; --surface: #FFFFFF; --surface-2: #EAF3FF; --mint: #D9F1FF;
+    --ink: #1F396B; --ink-soft: #6A76A0; --ink-faint: #98A2C0;
+    --line: #C7D6F5; --line-soft: #E4ECFB;
+    --teal: #0090D7; --teal-deep: #0F5AA6; --navy: #1F396B;
+    --hero-grad: linear-gradient(180deg, #EAF7FF 0%, #D9F1FF 55%, #C2E6FA 100%);
+    --shadow: 0 1px 2px rgba(31,57,107,.04), 0 10px 30px -20px rgba(31,57,107,.25);
+  }
+  :root[data-theme="dark"] {
+    --ground: #0A1730; --surface: #12224A; --surface-2: #0E1C3E; --mint: #13294D;
+    --ink: #EAF1FF; --ink-soft: #A9B6D8; --ink-faint: #6F7FAB;
+    --line: #263A6E; --line-soft: #1C2C58;
+    --teal: #35A8E6; --teal-deep: #4FB0EA; --navy: #12224A;
+    --hero-grad: linear-gradient(180deg, #12224A 0%, #0E1C3E 60%, #0A1730 100%);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -22px rgba(0,0,0,.6);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16.5px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); }
+
+  .wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: clamp(20px, 5vw, 56px); }
+  a { color: inherit; }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 12px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .16em; color: var(--teal); margin: 0 0 16px;
+  }
+
+  /* ---------- top part-nav ---------- */
+  .topnav {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: saturate(1.3) blur(12px);
+    -webkit-backdrop-filter: saturate(1.3) blur(12px);
+    border-block-end: 1px solid var(--line);
+  }
+  .topnav-inner {
+    max-width: var(--maxw); margin-inline: auto;
+    padding-inline: clamp(20px, 5vw, 56px);
+    display: flex; align-items: center; gap: 18px; height: 58px;
+  }
+  .brand-mini { display: flex; align-items: center; gap: 9px; white-space: nowrap; color: var(--ink); text-decoration: none; }
+  .brand-mini .dot { width: 11px; height: 11px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px var(--mint); }
+  .brand-mini span { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: .01em; }
+  .partlinks { display: flex; gap: 2px; overflow-x: auto; margin-inline-start: auto; scrollbar-width: none; }
+  .partlinks::-webkit-scrollbar { display: none; }
+  .partlinks a {
+    text-decoration: none; color: var(--ink-soft); font-size: 13px; font-weight: 600;
+    white-space: nowrap; padding: 7px 12px; border-radius: 999px; transition: background .18s, color .18s;
+  }
+  .partlinks a:hover { color: var(--teal); background: var(--surface-2); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; background: var(--hero-grad); border-block-end: 1px solid var(--line); }
+  .hero-inner { padding-block: clamp(66px, 11vw, 120px) clamp(52px, 8vw, 92px); position: relative; z-index: 2; }
+  .shellmotif {
+    position: absolute; inset-block-start: -30px; inset-inline-end: -50px;
+    width: min(50vw, 520px); height: auto; opacity: .55; z-index: 1; color: var(--teal); pointer-events: none;
+  }
+  @media (prefers-color-scheme: dark){ .shellmotif { opacity: .3; } }
+  :root[data-theme="dark"] .shellmotif { opacity: .3; }
+
+  .hero h1 {
+    font-weight: 700; font-size: clamp(2.5rem, 6.6vw, 4.7rem);
+    line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 18px;
+    text-wrap: balance; max-width: 16ch; color: var(--ink);
+  }
+  .hero .subtitle {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(1.05rem, 2.4vw, 1.55rem); color: var(--teal); margin: 0 0 26px;
+  }
+  .hero .lede { font-size: clamp(1.02rem, 2vw, 1.2rem); color: var(--ink-soft); max-width: 62ch; line-height: 1.7; margin: 0; }
+  .hero-meta { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    padding: 9px 16px; font-size: 14px; font-weight: 600; color: var(--ink-soft);
+  }
+  .chip b { color: var(--teal); font-weight: 700; }
+  .chip.accent {
+    background: linear-gradient(135deg, #0090D7 0%, #1F396B 100%);
+    border: 0; color: #fff; box-shadow: 0 10px 25px rgba(31,57,107,.30);
+    text-transform: uppercase; letter-spacing: .04em; font-family: var(--font-display); font-weight: 700; font-size: 13px;
+  }
+
+  /* ---------- part divider ---------- */
+  .part { margin-block: clamp(58px, 9vw, 98px) clamp(26px, 4vw, 38px); display: flex; align-items: baseline; gap: 18px; }
+  .part-index { font-family: var(--font-display); font-size: clamp(2rem, 5.4vw, 3.2rem); color: var(--teal); line-height: 1; font-weight: 700; }
+  .part-titles { border-block-end: 2px solid var(--line); padding-block-end: 14px; flex: 1; }
+  .part-en { font-family: var(--font-display); color: var(--ink-faint); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+  .part h2 { margin: 5px 0 0; font-size: clamp(1.45rem, 3.4vw, 2.1rem); font-weight: 700; letter-spacing: -0.01em; }
+
+  /* ---------- section ---------- */
+  .sec { margin-block: clamp(40px, 6vw, 60px); }
+  .sec-head { display: flex; align-items: flex-start; gap: 16px; margin-block-end: 20px; }
+  .sec-num {
+    flex: none; font-variant-numeric: tabular-nums; font-weight: 700; font-family: var(--font-display);
+    font-size: 13px; color: var(--teal); background: var(--mint);
+    border-radius: 999px; padding: 5px 12px; margin-block-start: 7px; letter-spacing: .02em;
+  }
+  .sec-head .titles { min-width: 0; }
+  .sec-head .en { color: var(--ink-faint); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; font-family: var(--font-display); }
+  .sec-head h3 { margin: 3px 0 0; font-size: clamp(1.3rem, 2.8vw, 1.7rem); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+  .sec p { max-width: 70ch; color: var(--ink-soft); }
+  .sec p strong, .sec li strong { color: var(--ink); font-weight: 700; }
+
+  .callout {
+    border-inline-start: 4px solid var(--teal); background: var(--mint); color: var(--ink);
+    padding: 16px 20px; border-radius: 0 12px 12px 0; font-weight: 600; margin: 22px 0; font-size: 1.02rem;
+  }
+  .pullquote {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(1.15rem, 2.6vw, 1.6rem); line-height: 1.35; color: var(--navy);
+    border-inline-start: 4px solid var(--teal); padding-inline-start: 22px; margin: 26px 0; max-width: 46ch;
+  }
+  :root[data-theme="dark"] .pullquote { color: var(--ink); }
+  @media (prefers-color-scheme: dark){ .pullquote { color: var(--ink); } }
+
+  /* cards */
+  .grid { display: grid; gap: 16px; margin: 22px 0; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 800px){ .g2, .g3 { grid-template-columns: 1fr; } .g3.keep2 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px){ .g3.keep2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px 22px; transition: border-color .18s, transform .18s;
+  }
+  .card:hover { border-color: var(--teal); }
+  .card h4 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  .card .en-label {
+    font-family: var(--font-display); text-transform: uppercase; letter-spacing: .12em;
+    color: var(--teal); font-size: 11.5px; font-weight: 700; display: block; margin-bottom: 8px;
+  }
+  .card p { margin: 0; font-size: .96rem; color: var(--ink-soft); max-width: none; }
+  .card ul { margin: 8px 0 0; padding-inline-start: 18px; color: var(--ink-soft); font-size: .95rem; }
+  .card ul li { margin-bottom: 3px; }
+
+  /* tag lists (outline pills) */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .tags li {
+    font-size: .86rem; font-weight: 600; color: var(--ink-soft);
+    background: var(--surface); border: 1px solid var(--line); padding: 6px 13px; border-radius: 999px;
+  }
+
+  /* flow diagram */
+  .flow { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; margin: 26px 0; }
+  .step {
+    flex: 1 1 140px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 16px 18px; position: relative; min-width: 120px; transition: border-color .18s;
+  }
+  .step:hover { border-color: var(--teal); }
+  .step .k { font-family: var(--font-display); color: var(--teal); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+  .step .en { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); margin: 3px 0 4px; }
+  .step .ar { font-size: .9rem; color: var(--ink-soft); }
+  .flow .arrow { align-self: center; color: var(--teal); font-size: 20px; flex: none; }
+  @media (max-width: 720px){ .flow:not(.vertical) .arrow { transform: rotate(90deg); } .step { flex-basis: 100%; } }
+
+  .funnel { display: grid; gap: 8px; margin: 20px 0; max-width: 460px; }
+  .funnel .node { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-weight: 700; color: var(--ink); text-align: center; }
+  .funnel .node.hi { background: linear-gradient(135deg, #0090D7 0%, #1F396B 100%); color: #fff; border: 0; }
+  .funnel .fa { text-align: center; color: var(--teal); font-size: 16px; line-height: .6; }
+
+  /* table */
+  .table-wrap { overflow-x: auto; margin: 22px 0; border: 1px solid var(--line); border-radius: 16px; }
+  table { border-collapse: collapse; width: 100%; min-width: 480px; background: var(--surface); }
+  caption { caption-side: top; text-align: start; padding: 15px 18px 2px; font-weight: 700; color: var(--ink-soft); font-size: .95rem; font-family: var(--font-display); }
+  th, td { text-align: start; padding: 13px 18px; border-block-end: 1px solid var(--line-soft); font-size: .95rem; }
+  thead th { background: var(--surface-2); color: var(--ink); font-weight: 700; font-size: .84rem; letter-spacing: .04em; text-transform: uppercase; font-family: var(--font-display); }
+  tbody tr:last-child td { border-block-end: none; }
+  td.num { text-align: end; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--teal); }
+  tr.total td { background: var(--mint); font-weight: 700; color: var(--ink); }
+
+  /* timeline */
+  .timeline { display: grid; gap: 0; margin: 24px 0; }
+  .tl { display: grid; grid-template-columns: 44px 1fr; gap: 18px; padding-block: 8px 26px; position: relative; }
+  .tl .marker { display: flex; flex-direction: column; align-items: center; }
+  .tl .ring {
+    width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
+    font-family: var(--font-display); font-weight: 700; font-size: .95rem; background: var(--surface);
+    border: 2px solid var(--teal); color: var(--teal); font-variant-numeric: tabular-nums; z-index: 2;
+  }
+  .tl .line { flex: 1; width: 2px; background: var(--line); margin-block-start: 4px; }
+  .tl:last-child .line { display: none; }
+  .tl .body { padding-block-start: 4px; }
+  .tl .body .en { color: var(--ink-faint); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; font-family: var(--font-display); }
+  .tl .body h4 { margin: 3px 0 8px; font-size: 1.12rem; font-weight: 700; }
+  .tl .deliverable {
+    display: inline-flex; align-items:center; gap:8px; margin-top: 10px;
+    background: var(--mint); color: var(--teal-deep); font-weight: 700; border-radius: 999px; padding: 6px 14px; font-size: .85rem;
+    font-family: var(--font-display); letter-spacing: .02em;
+  }
+  :root[data-theme="dark"] .tl .deliverable { color: var(--teal); }
+  @media (prefers-color-scheme: dark){ .tl .deliverable { color: var(--teal); } }
+
+  /* priority ladder */
+  .prio { display: grid; gap: 12px; margin: 22px 0; }
+  .prio .row { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; transition: border-color .18s; }
+  .prio .row:hover { border-color: var(--teal); }
+  .prio .badge { font-family: var(--font-display); font-weight: 700; font-size: .78rem; color: #fff; background: var(--teal); padding: 6px 13px; border-radius: 999px; white-space: nowrap; letter-spacing: .02em; }
+  .prio .badge.p1 { background: linear-gradient(135deg, #0090D7 0%, #1F396B 100%); }
+  .prio .row p { margin: 0; }
+  .prio .row .k { font-family: var(--font-display); font-weight: 700; color: var(--ink); display:block; }
+
+  /* signature blue band (expected result) */
+  .band {
+    margin-block: clamp(44px, 7vw, 76px); background: var(--blue-band); color: #EAF6FF;
+    border-radius: 24px; padding: clamp(34px, 6vw, 60px); position: relative; overflow: hidden;
+  }
+  .band .eyebrow { color: #BEE4FF; }
+  .band h3 { color: #fff; font-size: clamp(1.4rem, 3.4vw, 2rem); margin: 0 0 8px; font-weight: 700; }
+  .band > p { color: #CFE7FA; max-width: 62ch; }
+  .band .flow .step { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); }
+  .band .flow .step:hover { border-color: rgba(255,255,255,.6); }
+  .band .flow .step .k, .band .flow .step .en { color: #fff; }
+  .band .flow .step .ar { color: #CFE7FA; }
+  .band .flow .arrow { color: #BEE4FF; }
+
+  /* closing navy band */
+  .closing { margin-block: clamp(56px, 9vw, 96px) 0; background: var(--navy-band); color: #E7EEFB; border-radius: 24px; padding: clamp(36px, 7vw, 72px); position: relative; overflow: hidden; }
+  .closing .eyebrow { color: #7BC6E3; }
+  .closing h2 { font-size: clamp(1.6rem, 4vw, 2.6rem); font-weight: 700; margin: 0 0 18px; color:#fff; letter-spacing:-.01em; }
+  .closing p { color: #C3CFEC; max-width: 62ch; }
+  .closing .pullquote { color: #fff; border-color: #57B2D9; }
+  .closing .threefn { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 34px; }
+  @media (max-width: 800px){ .closing .threefn { grid-template-columns: 1fr; } }
+  .closing .fn { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 22px; }
+  .closing .fn .en { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .12em; color: #7BC6E3; font-size: 12px; font-weight: 700; }
+  .closing .fn h4 { color:#fff; margin: 6px 0 8px; font-size: 1.15rem; }
+  .closing .fn p { color: #B4C2E4; margin: 0; font-size: .95rem; }
+
+  footer.pagefoot { text-align: center; color: var(--ink-faint); font-size: 13px; padding-block: 42px 64px; }
+  footer.pagefoot .brand-mini { justify-content: center; margin-bottom: 8px; }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce){ .reveal { opacity: 1; transform: none; transition: none; } }
+
+  :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; border-radius: 4px; }
+</style>
+
+<div class="doc">
+
+  <!-- ============ TOP NAV ============ -->
+  <nav class="topnav" aria-label="Proposal sections">
+    <div class="topnav-inner">
+      <a class="brand-mini" href="#top"><span class="dot" aria-hidden="true"></span><span>Seashell Hospital</span></a>
+      <div class="partlinks">
+        <a href="#p1">Vision</a>
+        <a href="#p2">Experience</a>
+        <a href="#p3">Digital Services</a>
+        <a href="#p4">Content</a>
+        <a href="#p5">Marketing</a>
+        <a href="#p6">Execution</a>
+        <a href="#p7">Outcome</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <svg class="shellmotif" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1.4" opacity="0.9">
+        <path d="M0 200 A200 200 0 0 0 200 400" />
+        <path d="M0 200 A170 170 0 0 0 170 370" />
+        <path d="M0 200 A140 140 0 0 0 140 340" />
+        <path d="M0 200 A110 110 0 0 0 110 310" />
+        <path d="M0 200 A80 80 0 0 0 80 280" />
+        <path d="M0 200 A50 50 0 0 0 50 250" />
+      </g>
+      <g stroke="currentColor" stroke-width="1" opacity="0.45">
+        <path d="M0 200 L200 400" /><path d="M0 200 L155 388" /><path d="M0 200 L100 346" />
+        <path d="M0 200 L54 300" /><path d="M0 200 L12 245" />
+      </g>
+    </svg>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Website Assessment &amp; Development Proposal</p>
+      <h1>A Patient-Focused Digital Platform</h1>
+      <p class="subtitle">Seashell Hospital</p>
+      <p class="lede">
+        An assessment of the current website and a complete vision for transforming it from a simple
+        source of information into a digital platform that genuinely serves the patient — from the first
+        visit, all the way to finding the right doctor and connecting with the hospital.
+      </p>
+      <div class="hero-meta">
+        <span class="chip accent">Digital Transformation</span>
+        <span class="chip"><b>~56</b> pages / routes</span>
+        <span class="chip"><b>29</b> medical specialty pages</span>
+        <span class="chip">Arabic &amp; English</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ======================= PART 1 ======================= -->
+    <div class="part reveal" id="p1">
+      <div class="part-index">I</div>
+      <div class="part-titles"><div class="part-en">The Vision</div><h2>Vision &amp; Current State</h2></div>
+    </div>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">01</span>
+        <div class="titles"><span class="en">Introduction</span><h3>Introduction</h3></div></div>
+      <p>
+        We reviewed and assessed the current <strong>Seashell Hospital</strong> website to understand its
+        present state and identify the improvements that would make the experience clearer and easier — and
+        turn the site from a source of information into a digital platform that actually serves the patient.
+      </p>
+      <p>The assessment covered several areas, most importantly:</p>
+      <ul class="tags">
+        <li>Site structure &amp; routes</li><li>Content organization</li><li>User experience (UX)</li>
+        <li>Interface &amp; design (UI)</li><li>The patient journey</li><li>Specialties &amp; services</li>
+        <li>Doctor pages</li><li>Appointment booking</li><li>Insurance &amp; medical tourism</li>
+        <li>Images &amp; video</li><li>SEO</li><li>Chatbot &amp; digital services</li>
+        <li>Technical requirements &amp; pre-launch testing</li>
+      </ul>
+      <p style="margin-top:22px">
+        The review makes clear that this is more than a <strong>website redesign</strong> — especially
+        given the large number of pages and specialties. The site currently holds roughly
+        <strong>56 pages or routes</strong>, of which about <strong>29</strong> relate to clinics and
+        medical specialties.
+      </p>
+      <p class="pullquote">A modern, patient-focused digital platform for Seashell Hospital.</p>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">02</span>
+        <div class="titles"><span class="en">The Role of the Website</span><h3>How We See the Website's Role</h3></div></div>
+      <p>
+        The website shouldn't be just a page carrying the hospital's name and phone number. It can work as a
+        <strong>digital receptionist available to the patient around the clock</strong> — through which they can:
+      </p>
+      <div class="grid g3 keep2">
+        <div class="card"><h4>Discover &amp; Explore</h4><ul><li>Learn about the hospital</li><li>Browse specialties &amp; services</li><li>Find location &amp; working hours</li></ul></div>
+        <div class="card"><h4>Doctor &amp; Booking</h4><ul><li>Search for the right doctor</li><li>Review experience &amp; profile</li><li>Request or book an appointment</li></ul></div>
+        <div class="card"><h4>Services &amp; Contact</h4><ul><li>Insurance information</li><li>Medical tourism</li><li>Instant answers via chatbot</li></ul></div>
+      </div>
+      <p class="callout">The website should be: Informative + Interactive + Patient-Focused + Conversion-Oriented.</p>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">03</span>
+        <div class="titles"><span class="en">Current Site Size</span><h3>The Size of the Current Site</h3></div></div>
+      <p>
+        The review reached roughly <strong>56 pages or routes</strong> covering the main, specialized and
+        informational pages. Because of this scale, it's important to build a <strong>clear system of pages
+        and templates</strong> applied across the whole site, rather than treating each page in isolation.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <caption>Approximate page distribution and purpose</caption>
+          <thead><tr><th>Page type</th><th>Count</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>Homepage</td><td class="num">1</td><td>Introduce the hospital &amp; key services</td></tr>
+            <tr><td>About the hospital</td><td class="num">4</td><td>About, Accreditations, Management…</td></tr>
+            <tr><td>Departments &amp; facilities</td><td class="num">3</td><td>Medical services &amp; facilities</td></tr>
+            <tr><td>Clinics &amp; specialties</td><td class="num">29</td><td>Specialties, services, doctors &amp; booking</td></tr>
+            <tr><td>Patient, booking &amp; contact</td><td class="num">4</td><td>Booking, patient rights, contact, careers</td></tr>
+            <tr><td>News &amp; articles</td><td class="num">10</td><td>News, events &amp; medical content</td></tr>
+            <tr><td>Insurance &amp; medical tourism</td><td class="num">2</td><td>Insurance &amp; Medical Tourism</td></tr>
+            <tr class="total"><td>Total</td><td class="num">~56</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">04</span>
+        <div class="titles"><span class="en">The Core Goal — Patient Digital Journey</span><h3>The Core Goal of the Development</h3></div></div>
+      <p>
+        The goal isn't only to make the site more visually appealing — it's to build a <strong>clear, easy
+        digital journey for the patient</strong>, so they move naturally from one stage to the next, with the
+        following step always obvious.
+      </p>
+      <div class="flow" aria-label="Patient journey stages">
+        <div class="step"><span class="k">01</span><div class="en">Discover</div><div class="ar">Learn about the hospital</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><span class="k">02</span><div class="en">Explore</div><div class="ar">Explore the specialty</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><span class="k">03</span><div class="en">Find</div><div class="ar">Find the right doctor</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><span class="k">04</span><div class="en">Understand</div><div class="ar">Understand the services</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><span class="k">05</span><div class="en">Book</div><div class="ar">Request or book</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><span class="k">06</span><div class="en">Connect</div><div class="ar">Connect with the hospital</div></div>
+      </div>
+    </section>
+
+    <!-- ======================= PART 2 ======================= -->
+    <div class="part reveal" id="p2">
+      <div class="part-index">II</div>
+      <div class="part-titles"><div class="part-en">Pages &amp; Patient Experience</div><h2>Pages &amp; the Patient Experience</h2></div>
+    </div>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">05</span>
+        <div class="titles"><span class="en">Homepage</span><h3>Developing the Homepage</h3></div></div>
+      <p>The homepage is the most important point of contact between patient and hospital; a visitor should grasp the hospital's identity and core services within a few seconds.</p>
+      <div class="grid g3 keep2">
+        <div class="card"><span class="en-label">Hero Section</span><p>A professional image or video reflecting the hospital's identity, a clear message, and two calls to action: <strong>Book an Appointment</strong> and <strong>Emergency Contact</strong>.</p></div>
+        <div class="card"><span class="en-label">Medical Specialties</span><p>Key specialties shown clearly, with a direct link into each specialty page.</p></div>
+        <div class="card"><span class="en-label">Doctors</span><p>A curated set of doctors: photo, name, specialty, credentials, and a CTA to the profile or booking.</p></div>
+        <div class="card"><span class="en-label">Hospital Services</span><p>The main services and facilities a patient needs to know about.</p></div>
+        <div class="card"><span class="en-label">Why Seashell?</span><p>Strengths: expertise, capabilities, accreditations, medical technology, quality of care.</p></div>
+        <div class="card"><span class="en-label">Patient Services</span><p>Insurance, Medical Tourism, Patient Rights, Patient Support, Contact.</p></div>
+        <div class="card"><span class="en-label">News &amp; Articles</span><p>The latest news and medical articles.</p></div>
+        <div class="card"><span class="en-label">Location &amp; Contact</span><p>Address, map, contact numbers, working hours, social channels.</p></div>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">06</span>
+        <div class="titles"><span class="en">Specialty Template (×29)</span><h3>Developing the Specialty &amp; Clinic Pages</h3></div></div>
+      <p>
+        There are around <strong>29 specialty pages</strong> — a primary entry point for patients. Instead of
+        each page differing from the next, we propose a single, unified <strong>Specialty Template</strong>
+        that guarantees the same level of organization and quality for every specialty.
+      </p>
+      <ul class="tags">
+        <li>Specialty Title</li><li>Introduction</li><li>Overview</li><li>Conditions Treated</li>
+        <li>Services</li><li>Treatments</li><li>Doctors</li><li>Doctor Profiles</li>
+        <li>Clinic Location</li><li>Working Hours</li><li>Book Appointment</li><li>FAQs</li>
+        <li>Related Services</li><li>Images</li><li>Video</li>
+      </ul>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">07</span>
+        <div class="titles"><span class="en">Doctor Discovery</span><h3>Developing the Doctor Search</h3></div></div>
+      <p>Patients can search for a doctor by name, specialty, service, or department — and see:</p>
+      <div class="grid g2">
+        <div class="card"><h4>The doctor card shows</h4><ul><li>Photo, name &amp; specialty</li><li>Credentials &amp; experience</li><li>Services offered</li><li>Availability (where data allows)</li></ul></div>
+        <div class="card"><h4>The added value</h4><p>The site becomes more than a directory — it's an effective tool for reaching the right doctor and moving straight to booking via a clear <strong>CTA</strong>.</p></div>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">08</span>
+        <div class="titles"><span class="en">Booking Journey</span><h3>Developing the Booking Journey</h3></div></div>
+      <p>Booking is one of the site's most important practical goals; the journey should be as simple and direct as possible.</p>
+      <div class="flow" aria-label="Booking journey">
+        <div class="step"><div class="en">Specialty</div><div class="ar">Choose the specialty</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><div class="en">Doctor</div><div class="ar">Choose the doctor</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><div class="en">Date / Time</div><div class="ar">Preferred time</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><div class="en">Patient Info</div><div class="ar">Patient details</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><div class="en">Submit</div><div class="ar">Submit request</div></div>
+      </div>
+      <p class="callout">
+        After submission, a clear message should confirm the request was received, the next step, how the
+        hospital will get in touch, and the expected response time. A booking CTA should appear at more than
+        one point across the site — not only on the booking page.
+      </p>
+    </section>
+
+    <!-- ======================= PART 3 ======================= -->
+    <div class="part reveal" id="p3">
+      <div class="part-index">III</div>
+      <div class="part-titles"><div class="part-en">Chatbot &amp; Digital Services</div><h2>Chatbot &amp; Digital Services</h2></div>
+    </div>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">09</span>
+        <div class="titles"><span class="en">Adding an AI Chatbot</span><h3>Adding a Chatbot to the Site</h3></div></div>
+      <p>
+        With so many pages, specialties and services, patients can sometimes struggle to reach the
+        information they need. Here an <strong>AI chatbot</strong> acts as a helpful layer inside the site,
+        moving the experience from a static site to an interactive platform.
+      </p>
+      <div class="flow" aria-label="From static site to interactive platform">
+        <div class="step" style="flex-basis:230px"><div class="en">Static Hospital Website</div><div class="ar">An informational website</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step" style="flex-basis:230px; border-color:var(--teal)"><div class="en" style="color:var(--teal)">Interactive Patient Service Platform</div><div class="ar">An interactive service platform</div></div>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">10</span>
+        <div class="titles"><span class="en">What the Chatbot Offers</span><h3>What Can the Chatbot Do?</h3></div></div>
+      <div class="grid g3 keep2">
+        <div class="card"><span class="en-label">Hospital Information</span><p>The hospital, departments, specialties, services, working hours.</p></div>
+        <div class="card"><span class="en-label">Find a Doctor</span><p>Search for a doctor by specialty and reach their profile.</p></div>
+        <div class="card"><span class="en-label">Appointment</span><p>Guide the patient to the right specialty and doctor, then on to booking.</p></div>
+        <div class="card"><span class="en-label">Insurance</span><p>Insurance companies, required documents, and how to get in touch.</p></div>
+        <div class="card"><span class="en-label">Medical Tourism</span><p>Steps for international care, sending reports, contacting the coordinator.</p></div>
+        <div class="card"><span class="en-label">Contact &amp; FAQs</span><p>Phone, WhatsApp, address, map, and frequently asked questions.</p></div>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">11</span>
+        <div class="titles"><span class="en">Chatbot Experience</span><h3>The Chatbot Experience</h3></div></div>
+      <p>The chatbot can open with a simple greeting, then present direct options that take the patient to the service they need without searching through dozens of pages:</p>
+      <p class="pullquote">“Welcome to Seashell Hospital. How can we help you today?”</p>
+      <ul class="tags">
+        <li>Book an Appointment</li><li>Find a Doctor</li><li>Medical Specialties</li>
+        <li>Insurance</li><li>Medical Tourism</li><li>Hospital Information</li><li>Contact Us</li>
+      </ul>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">12</span>
+        <div class="titles"><span class="en">Future Development</span><h3>Future Development of the Chatbot</h3></div></div>
+      <p>In a later phase, the chatbot can connect to the hospital's systems — evolving from a Q&amp;A tool into a real part of the digital patient journey:</p>
+      <ul class="tags">
+        <li>Appointment System</li><li>Doctor Database</li><li>CRM</li><li>WhatsApp</li>
+        <li>Patient Management System</li><li>Medical Tourism System</li>
+      </ul>
+      <p class="callout">
+        Important note: the chatbot must never diagnose conditions or prescribe treatment. Its role is
+        Information → Navigation → Booking → Communication — and any medical question that needs a specialist
+        is directed to the medical team or customer service.
+      </p>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">13</span>
+        <div class="titles"><span class="en">Contact Page</span><h3>Developing the Contact Page</h3></div></div>
+      <p>It should be a practical page, not just an address and a phone number — including:</p>
+      <ul class="tags">
+        <li>Address</li><li>Google Maps</li><li>Phone Numbers</li><li>Emergency Number</li>
+        <li>Working Hours</li><li>Departments Contact</li><li>WhatsApp</li>
+        <li>Complaints &amp; Feedback</li><li>Patient Support</li>
+      </ul>
+    </section>
+
+    <!-- ======================= PART 4 ======================= -->
+    <div class="part reveal" id="p4">
+      <div class="part-index">IV</div>
+      <div class="part-titles"><div class="part-en">Content &amp; Visual Assets</div><h2>Content, Visuals &amp; UX</h2></div>
+    </div>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">14</span>
+        <div class="titles"><span class="en">Insurance</span><h3>Developing the Insurance Section</h3></div></div>
+      <p>Organize the information so patients quickly know what they need:</p>
+      <div class="grid g2">
+        <div class="card"><h4>Section content</h4><ul><li>Insurance companies</li><li>How to use insurance</li><li>Required documents</li><li>Contact details + FAQs</li></ul></div>
+        <div class="card"><h4>Clear CTA</h4><p>With a direct call to action such as <strong>“Ask About Insurance”</strong> that shortens the path to an answer.</p></div>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">15</span>
+        <div class="titles"><span class="en">Medical Tourism</span><h3>Developing Medical Tourism</h3></div></div>
+      <p>An important opportunity for patients arriving from abroad; the section can be developed to explain the patient journey from the very start through follow-up.</p>
+      <div class="grid g2">
+        <div class="card"><h4>Proposed content</h4>
+          <ul>
+            <li>International Patients · Consultation</li>
+            <li>Medical Reports · Treatment Coordination</li>
+            <li>Airport Transfer · Hotel Accommodation</li>
+            <li>Patient Coordinator · Interpreter Services</li>
+            <li>Follow-up · International Contact</li>
+          </ul>
+        </div>
+        <div class="card"><h4>Needed from the hospital</h4>
+          <ul>
+            <li>Target countries &amp; available languages</li>
+            <li>How reports &amp; documents are sent</li>
+            <li>Expected response time</li>
+            <li>Accommodation, transfer &amp; interpretation arrangements</li>
+            <li>International patient officer &amp; packages (if any)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">16</span>
+        <div class="titles"><span class="en">Content Strategy</span><h3>Developing the Content</h3></div></div>
+      <p>With this many pages, the quality and organization of the content matter just as much as the design.</p>
+      <div class="grid g2">
+        <div class="card"><span class="en-label">Content Creator</span><p>Writing and rewriting content, organizing pages, writing FAQs and marketing copy.</p></div>
+        <div class="card"><span class="en-label">Medical Reviewer</span><p>Reviewing and approving all medical information before it is published, for accuracy and trust.</p></div>
+      </div>
+      <ul class="tags">
+        <li>Homepage</li><li>About Us</li><li>Services</li><li>Specialties</li><li>Doctors</li>
+        <li>Treatments</li><li>FAQs</li><li>Insurance</li><li>Medical Tourism</li>
+        <li>Patient Information</li><li>News</li><li>Medical Articles</li><li>SEO Content</li>
+      </ul>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">17</span>
+        <div class="titles"><span class="en">Professional Photography</span><h3>Professional Photography</h3></div></div>
+      <p>A medical site needs real photography that reflects the hospital's quality. Doctors should be shot in a unified style so their pages look consistent and professional.</p>
+      <div class="grid g3 keep2">
+        <div class="card"><span class="en-label">Hospital</span><p>Exterior, Reception, Waiting Areas, Rooms, Departments, Facilities, Equipment.</p></div>
+        <div class="card"><span class="en-label">Medical Team</span><p>Doctors, Nurses, Medical Staff.</p></div>
+        <div class="card"><span class="en-label">Brand &amp; Experience</span><p>Patient Experience, Events, Hospital Environment.</p></div>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">18</span>
+        <div class="titles"><span class="en">Video &amp; Motion</span><h3>Video &amp; Motion</h3></div></div>
+      <p>Video is used where it adds real value to the user — not merely for movement:</p>
+      <div class="grid g3 keep2">
+        <div class="card"><h4>Hero Video</h4><p>A short film that conveys the hospital and its identity.</p></div>
+        <div class="card"><h4>Department Videos</h4><p>Short clips introducing each department.</p></div>
+        <div class="card"><h4>Medical Tourism</h4><p>The international patient journey, explained step by step.</p></div>
+        <div class="card"><h4>Patient Journey</h4><p>The steps of a visit and receiving care.</p></div>
+        <div class="card"><h4>Educational Videos</h4><p>Medical awareness content for both the site and social media.</p></div>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">19</span>
+        <div class="titles"><span class="en">UI / UX Development</span><h3>Interface &amp; Experience Development</h3></div></div>
+      <p>The visual work is tied to making the patient's experience easier — so they reach the information or service in <strong>as few steps as possible</strong>.</p>
+      <ul class="tags">
+        <li>Navigation</li><li>Mobile Experience</li><li>Accessibility</li><li>Typography</li>
+        <li>CTA</li><li>Page Hierarchy</li><li>Search</li><li>Doctor Discovery</li>
+        <li>Specialty Discovery</li><li>Booking Journey</li>
+      </ul>
+    </section>
+
+    <!-- ======================= PART 5 ======================= -->
+    <div class="part reveal" id="p5">
+      <div class="part-index">V</div>
+      <div class="part-titles"><div class="part-en">Growth &amp; Marketing</div><h2>Visibility &amp; Digital Marketing</h2></div>
+    </div>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">20</span>
+        <div class="titles"><span class="en">SEO</span><h3>Search Engine Optimization</h3></div></div>
+      <p>The site should be built to rank better in searches related to specialties, doctors and medical services, with a medical-articles strategy that reaches new patients through organic search.</p>
+      <ul class="tags">
+        <li>Keyword Research</li><li>Page Titles</li><li>Meta Descriptions</li><li>Heading Structure</li>
+        <li>URL Structure</li><li>Internal Linking</li><li>Image Optimization</li>
+        <li>Medical Content Structure</li><li>Local SEO</li><li>Schema Markup</li><li>Search Console</li>
+      </ul>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">21</span>
+        <div class="titles"><span class="en">Social Media Integration</span><h3>Social Media Integration</h3></div></div>
+      <p>The website becomes a core source of content used on social media, with the channels working together rather than in isolation:</p>
+      <div class="funnel">
+        <div class="node">Medical Article</div>
+        <div class="fa" aria-hidden="true">↓</div>
+        <div class="node">Website</div>
+        <div class="fa" aria-hidden="true">↓</div>
+        <div class="node">Social Media Post</div>
+        <div class="fa" aria-hidden="true">↓</div>
+        <div class="node">Specialty Page</div>
+        <div class="fa" aria-hidden="true">↓</div>
+        <div class="node hi">Book Appointment</div>
+      </div>
+      <ul class="tags"><li>WhatsApp</li><li>Instagram</li><li>Facebook</li><li>Other relevant channels</li></ul>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">22</span>
+        <div class="titles"><span class="en">Digital Marketing</span><h3>Digital Marketing Campaigns</h3></div></div>
+      <p>Sending ads straight to the service page works better than sending them to the homepage — the user lands exactly on what they searched for:</p>
+      <div class="funnel">
+        <div class="node">Google Ads</div>
+        <div class="fa" aria-hidden="true">↓</div>
+        <div class="node">Specialty Landing Page</div>
+        <div class="fa" aria-hidden="true">↓</div>
+        <div class="node">Doctor / Service</div>
+        <div class="fa" aria-hidden="true">↓</div>
+        <div class="node hi">Book Appointment</div>
+      </div>
+      <p>And performance can be measured through:</p>
+      <ul class="tags"><li>Traffic</li><li>Leads</li><li>Appointment Requests</li><li>Conversion Rate</li><li>Campaign Performance</li></ul>
+    </section>
+
+    <!-- ======================= PART 6 ======================= -->
+    <div class="part reveal" id="p6">
+      <div class="part-index">VI</div>
+      <div class="part-titles"><div class="part-en">Execution</div><h2>Team, Execution &amp; Requirements</h2></div>
+    </div>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">23</span>
+        <div class="titles"><span class="en">The Team</span><h3>The Required Team</h3></div></div>
+      <p>Team size depends on the project phase — not everyone needs to be engaged for the full duration.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
+          <tbody>
+            <tr><td>Medical Reviewer</td><td>Reviewing &amp; approving medical content</td></tr>
+            <tr><td>UI / UX Designer</td><td>Experience &amp; page design</td></tr>
+            <tr><td>Graphic Designer</td><td>Visual elements &amp; graphics</td></tr>
+            <tr><td>Web Developer</td><td>Development &amp; implementation</td></tr>
+            <tr><td>Photographer</td><td>Hospital &amp; doctor photography</td></tr>
+            <tr><td>Multimedia Team</td><td>Video production</td></tr>
+            <tr><td>Motion Designer</td><td>Motion graphics</td></tr>
+            <tr><td>SEO Specialist</td><td>Improving site visibility</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">24</span>
+        <div class="titles"><span class="en">Execution Phases</span><h3>Execution Phases</h3></div></div>
+      <div class="timeline">
+        <div class="tl"><div class="marker"><div class="ring">1</div><div class="line"></div></div>
+          <div class="body"><span class="en">Discovery &amp; Audit</span><h4>Discovery &amp; Audit</h4>
+            <p>Review the current site, approve the sitemap and final pages, identify issues, and define content, imagery, video, technical requirements and integrations.</p>
+            <span class="deliverable">Final Sitemap + Requirements</span></div></div>
+
+        <div class="tl"><div class="marker"><div class="ring">2</div><div class="line"></div></div>
+          <div class="body"><span class="en">Content &amp; Assets</span><h4>Content &amp; Assets</h4>
+            <p>Write and medically review content, prepare doctor profiles, photography and video production, FAQs, and both Arabic and English content.</p>
+            <span class="deliverable">Approved Content + Assets</span></div></div>
+
+        <div class="tl"><div class="marker"><div class="ring">3</div><div class="line"></div></div>
+          <div class="body"><span class="en">UI / UX</span><h4>Design</h4>
+            <p>Design the Homepage, Specialty &amp; Doctor templates, Booking Journey, Chatbot UI, Mobile Experience and key inner pages.</p>
+            <span class="deliverable">Approved UI / UX</span></div></div>
+
+        <div class="tl"><div class="marker"><div class="ring">4</div><div class="line"></div></div>
+          <div class="body"><span class="en">Development</span><h4>Development</h4>
+            <p>Build the pages and load content, booking, chatbot, Arabic/English, forms, integrations and responsive development.</p>
+            <span class="deliverable">Developed Website</span></div></div>
+
+        <div class="tl"><div class="marker"><div class="ring">5</div><div class="line"></div></div>
+          <div class="body"><span class="en">SEO &amp; Optimization</span><h4>Optimization</h4>
+            <p>Technical SEO, metadata, performance and image optimization, internal linking, schema and basic analytics setup.</p>
+            <span class="deliverable">SEO-Ready Website</span></div></div>
+
+        <div class="tl"><div class="marker"><div class="ring">6</div><div class="line"></div></div>
+          <div class="body"><span class="en">QA &amp; Launch</span><h4>QA &amp; Launch</h4>
+            <p>Functional, responsive, cross-browser, Arabic/English, forms, booking, chatbot and performance testing — then launch after sign-off.</p>
+            <span class="deliverable">Production-Ready Website</span></div></div>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">25</span>
+        <div class="titles"><span class="en">Requirements from Seashell</span><h3>Requirements from the Hospital</h3></div></div>
+      <div class="grid g2">
+        <div class="card"><span class="en-label">Content</span><p>Hospital information, services, specialties, doctor data &amp; credentials, insurance, medical tourism, FAQs and contact details.</p></div>
+        <div class="card"><span class="en-label">Images &amp; Video</span><p>Hospital, Doctors, Departments, Facilities, Equipment — plus any existing hospital and department videos.</p></div>
+        <div class="card"><span class="en-label">Accreditations (if any)</span><p>GAHAR, ISO, and any other certifications.</p></div>
+        <div class="card"><span class="en-label">Approvals</span><p>Medical, Management, Brand and Final Content approval.</p></div>
+      </div>
+    </section>
+
+    <section class="sec reveal">
+      <div class="sec-head"><span class="sec-num">26</span>
+        <div class="titles"><span class="en">Development Priorities</span><h3>Top Development Priorities</h3></div></div>
+      <div class="prio">
+        <div class="row"><span class="badge p1">Priority 1</span><p><span class="k">Patient Journey</span> Homepage · Specialties · Doctors · Booking · Contact</p></div>
+        <div class="row"><span class="badge p1">Priority 2</span><p><span class="k">Content</span> Rewrite &amp; organize content · Unify specialty pages · Doctor Profiles · FAQs</p></div>
+        <div class="row"><span class="badge">Priority 3</span><p><span class="k">Visual Content</span> Hospital &amp; Doctor Photography · Hero Video · Department Videos</p></div>
+        <div class="row"><span class="badge">Priority 4</span><p><span class="k">Digital Services</span> Chatbot · Search · Booking · WhatsApp · Patient Support</p></div>
+        <div class="row"><span class="badge">Priority 5</span><p><span class="k">SEO &amp; Marketing</span> SEO · Medical Articles · Landing Pages · Analytics · Conversion Tracking</p></div>
+      </div>
+    </section>
+
+    <!-- ======================= PART 7 ======================= -->
+    <div class="part reveal" id="p7">
+      <div class="part-index">VII</div>
+      <div class="part-titles"><div class="part-en">The Outcome</div><h2>The Outcome &amp; Final Vision</h2></div>
+    </div>
+
+    <section class="band reveal">
+      <p class="eyebrow">Section 27 — Expected Result</p>
+      <h3>A Digital Patient Platform</h3>
+      <p>After implementation, the site is no longer just an informational page — it becomes a digital platform for the patient, carrying them smoothly across the full journey:</p>
+      <div class="flow" aria-label="Expected result">
+        <div class="step"><div class="en">Discover</div><div class="ar">Hospital &amp; services</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><div class="en">Find</div><div class="ar">Specialty &amp; doctor</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><div class="en">Understand</div><div class="ar">Information &amp; services</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><div class="en">Ask</div><div class="ar">Answers via chatbot</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><div class="en">Book</div><div class="ar">Request or book</div></div>
+        <span class="arrow" aria-hidden="true">→</span>
+        <div class="step"><div class="en">Connect</div><div class="ar">Reach the hospital</div></div>
+      </div>
+    </section>
+
+    <section class="closing reveal" id="s28">
+      <p class="eyebrow">Section 28 — The Final Vision</p>
+      <h2>The Final Vision for the Project</h2>
+      <p>
+        We believe this is best approached as a <strong style="color:#fff">digital transformation of the
+        website</strong>, not merely a redesign. The idea isn't only a modern, attractive site — it's a site
+        that is useful to the patient, scalable, and effective at serving the hospital's goals.
+      </p>
+      <p class="pullquote">
+        Building a modern, patient-focused digital platform that makes it easier for patients to discover
+        services, find doctors, ask questions, book appointments, and communicate with Seashell Hospital.
+      </p>
+      <div class="threefn">
+        <div class="fn"><span class="en">01 — Information</span><h4>Trusted Information</h4><p>Clear, reliable information about the hospital, services, specialties and doctors.</p></div>
+        <div class="fn"><span class="en">02 — Patient Service</span><h4>Patient Service</h4><p>Easier access to a doctor, booking, communication and support.</p></div>
+        <div class="fn"><span class="en">03 — Marketing</span><h4>Effective Marketing</h4><p>Powering SEO, social, ads and medical tourism — turning visits into real opportunities.</p></div>
+      </div>
+      <p style="margin-top:30px; font-weight:700; color:#fff">
+        In this way, the website becomes a real part of the patient experience and the hospital's digital
+        marketing and services ecosystem — not just an online front.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="pagefoot">
+    <div class="brand-mini"><span class="dot" aria-hidden="true"></span><span>Seashell Hospital</span></div>
+    Website Assessment &amp; Development Proposal
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+
+    document.querySelectorAll('.partlinks a, .brand-mini[href]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        var id = a.getAttribute('href');
+        if (!id || id.charAt(0) !== '#') return;
+        var t = document.querySelector(id);
+        if (!t) return;
+        ev.preventDefault();
+        var y = t.getBoundingClientRect().top + window.pageYOffset - 72;
+        window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+  })();
+</script>
